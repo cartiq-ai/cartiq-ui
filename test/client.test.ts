@@ -141,4 +141,11 @@ describe('resolveConfig', () => {
     expect(c).toMatchObject({ market: 'jp', apiUrl: 'https://api.example.com', currency: 'JPY' });
     expect(() => resolveConfig({ CARTIQ_MARKET: '../etc' })).toThrow();
   });
+
+  it('rejects a CARTIQ_API_URL that is not an absolute http(s) URL', () => {
+    expect(() => resolveConfig({ CARTIQ_API_URL: 'serve.cartiq.net' })).toThrow(/CARTIQ_API_URL/);
+    expect(() => resolveConfig({ CARTIQ_API_URL: 'ftp://x' })).toThrow(/CARTIQ_API_URL/);
+    expect(resolveConfig({ CARTIQ_API_URL: 'https://api.example.com/' }).apiUrl).toBe('https://api.example.com');
+    expect(resolveConfig({ CARTIQ_API_URL: 'http://localhost:8787' }).apiUrl).toBe('http://localhost:8787');
+  });
 });

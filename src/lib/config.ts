@@ -35,8 +35,18 @@ export function resolveConfig(env: RawEnv): Config {
   if (!/^[a-z0-9_-]{1,32}$/.test(market)) {
     throw new Error(`CARTIQ_MARKET must be a market id such as "sg"; got "${market}".`);
   }
+  const rawApiUrl = env.CARTIQ_API_URL?.trim() || DEFAULT_API_URL;
+  let parsedApiUrl: URL | null = null;
+  try {
+    parsedApiUrl = new URL(rawApiUrl);
+  } catch {
+    parsedApiUrl = null;
+  }
+  if (parsedApiUrl == null || (parsedApiUrl.protocol !== 'http:' && parsedApiUrl.protocol !== 'https:')) {
+    throw new Error(`CARTIQ_API_URL must be an absolute http(s) URL such as "https://serve.cartiq.net"; got "${rawApiUrl}".`);
+  }
   return {
-    apiUrl: (env.CARTIQ_API_URL?.trim() || DEFAULT_API_URL).replace(/\/+$/, ''),
+    apiUrl: rawApiUrl.replace(/\/+$/, ''),
     market,
     apiKey,
     currency: env.CARTIQ_CURRENCY?.trim().toUpperCase() || null,
