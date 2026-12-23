@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Product images (search cards, product page, alternatives and Product JSON-LD) are only rendered when the URL is an absolute `http`/`https` URL, using the existing `safeHttpUrl` helper.
+
 ### Added
 
 - Reference commerce-search UI over the CartIQ market API, built with Astro and Tailwind CSS.
