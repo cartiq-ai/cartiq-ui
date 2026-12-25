@@ -41,7 +41,7 @@ const jsonLd = product && {
   name: product.title,
   sku: product.sku_id,
   gtin14: product.gtin ?? undefined,
-  image: product.images[0],
+  image: safeHttpUrl(product.images[0]) ?? undefined,
   brand: product.brand ? { '@type': 'Brand', name: product.brand } : undefined,
   offers:
     offers && offers.offers.length > 0
@@ -83,8 +83,8 @@ const jsonLd = product && {
 
         <div class="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div>
-            {product.images[0] ? (
-              <img src={product.images[0]} alt={product.title} referrerpolicy="no-referrer" class="w-full rounded-xl border border-gray-200 dark:border-gray-800" />
+            {safeHttpUrl(product.images[0]) ? (
+              <img src={safeHttpUrl(product.images[0])} alt={product.title} referrerpolicy="no-referrer" class="w-full rounded-xl border border-gray-200 dark:border-gray-800" />
             ) : (
               <div class="flex aspect-square w-full items-center justify-center rounded-xl bg-gray-100 text-gray-400 dark:bg-gray-800">No image</div>
             )}
@@ -208,7 +208,7 @@ const jsonLd = product && {
                 {alts.alternatives.map((a) => (
                   <li class="card flex flex-col p-4">
                     <a href={`/product/${encodeURIComponent(a.sku_id)}`} class="flex gap-3 hover:text-primary-700 dark:hover:text-primary-300">
-                      {a.image && <img src={a.image} alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" class="h-14 w-14 shrink-0 rounded-lg object-cover" />}
+                      {safeHttpUrl(a.image) && <img src={safeHttpUrl(a.image)} alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" class="h-14 w-14 shrink-0 rounded-lg object-cover" />}
                       <span>
                         {a.brand && <span class="block text-xs text-gray-500 uppercase">{a.brand}</span>}
                         <span class="line-clamp-2 text-sm font-medium">{a.title ?? a.sku_id}</span>

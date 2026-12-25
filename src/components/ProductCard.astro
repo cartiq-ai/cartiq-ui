@@ -3,19 +3,21 @@ import type { Hit } from '@/lib/types';
 import Price from './Price.astro';
 import StockBadge from './StockBadge.astro';
 import { formatAge } from '@/lib/money';
+import { safeHttpUrl } from '@/lib/safe';
 
 interface Props {
   hit: Hit;
   currency: string | null | undefined;
 }
 const { hit, currency } = Astro.props;
+const image = safeHttpUrl(hit.image);
 ---
 
 <article class="card group flex flex-col overflow-hidden transition-shadow hover:shadow-md">
   <a href={`/product/${encodeURIComponent(hit.sku_id)}`} class="flex flex-1 flex-col focus-visible:outline-offset-[-2px]">
     <div class="aspect-square w-full bg-gray-100 dark:bg-gray-800">
-      {hit.image ? (
-        <img src={hit.image} alt="" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover" />
+      {image ? (
+        <img src={image} alt="" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover" />
       ) : (
         <div class="flex h-full items-center justify-center text-sm text-gray-400">No image</div>
       )}
